@@ -81,7 +81,7 @@ func filesIn(t *testing.T, img v1.Image) []string {
 	t.Helper()
 
 	rc := mutate.Extract(img)
-	defer rc.Close()
+	defer func() { _ = rc.Close() }()
 
 	out := []string{}
 	tr := tar.NewReader(rc)

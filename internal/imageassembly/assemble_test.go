@@ -96,7 +96,7 @@ func entries(t *testing.T, img v1.Image) map[string]int64 {
 	t.Helper()
 
 	rc := mutate.Extract(img)
-	defer rc.Close()
+	defer func() { _ = rc.Close() }()
 
 	out := map[string]int64{}
 	tr := tar.NewReader(rc)
