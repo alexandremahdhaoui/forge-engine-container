@@ -23,7 +23,7 @@ disk. Multi-architecture costs one layer set per architecture plus an index,
 so it is free rather than a feature.
 
 An image that genuinely needs `RUN` steps is a different job. Use
-`forge://container-build` for that, and read its README first.
+[container-build](../../container-build/README.md) for that, and read its README first.
 
 ## How do I use container-build-simple?
 
@@ -32,7 +32,7 @@ build:
   - name: toolchain
     src: .
     dest: ./build/images
-    engine: forge://container-build-simple
+    engine: forge://github.com/alexandremahdhaoui/forge-container/cmd/container-build-simple
     platforms:
       - linux/amd64
       - linux/arm64

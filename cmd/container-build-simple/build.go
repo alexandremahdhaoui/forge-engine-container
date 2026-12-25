@@ -30,7 +30,7 @@ import (
 	"github.com/google/go-containerregistry/pkg/v1/layout"
 	"sigs.k8s.io/yaml"
 
-	"github.com/alexandremahdhaoui/forge/internal/imageassembly"
+	"github.com/alexandremahdhaoui/forge-container/internal/imageassembly"
 	"github.com/alexandremahdhaoui/forge/pkg/forge"
 	"github.com/alexandremahdhaoui/forge/pkg/mcptypes"
 )

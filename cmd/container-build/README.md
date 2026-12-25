@@ -8,7 +8,7 @@ Read this before choosing it. Three things it declares are not implemented,
 and each of them fails silently rather than loudly.
 
 - **It pushes nothing.** `spec.push`, `spec.registry` and `spec.tags` are
-  parsed and never read: `build.go` opens with `_ = spec // TODO`. The kaniko
+  parsed and never read. The kaniko
   mode hardcodes `--no-push`, and no mode runs a push command. A build that
   declares `push: true` succeeds having pushed nothing.
 - **It builds the host architecture only.** There is no `--platform` anywhere
@@ -22,12 +22,12 @@ small image of its cluster tests. No build of forge itself uses the engine.
 ## Use container-build-simple instead when there are no RUN steps
 
 An image that is a base plus a directory of prebuilt files is layer assembly
-rather than a build. `forge://container-build-simple` does that in pure Go:
+rather than a build. [container-build-simple](../container-build-simple/docs/usage.md) does that in pure Go:
 no daemon, no Containerfile, no shellout, and multi-architecture for free,
 because everything this engine carries exists to support `RUN`.
 
 Come back here when the image genuinely needs `RUN` steps, and read the list
-above first. Fixing it is tracked in FOLLOWUP.md.
+above first.
 
 ## Overview
 
@@ -82,10 +82,10 @@ Define container build specifications:
 build:
   - name: container-build
     src: ./containers/container-build/Containerfile
-    engine: forge://container-build
+    engine: forge://github.com/alexandremahdhaoui/forge-container/cmd/container-build
   - name: my-app
     src: ./containers/my-app/Containerfile
-    engine: forge://container-build
+    engine: forge://github.com/alexandremahdhaoui/forge-container/cmd/container-build
 ```
 
 ### Environment Variables
@@ -266,7 +266,7 @@ The tool creates the artifact store automatically if it doesn't exist. If you se
 
 ## Architecture
 
-See [DESIGN.md](../../DESIGN.md#component-catalog) for detailed architecture documentation.
+See [DESIGN.md](https://github.com/alexandremahdhaoui/forge/blob/main/DESIGN.md) of forge for the architecture around an engine.
 
 ## Related Tools
 

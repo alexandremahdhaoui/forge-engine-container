@@ -1,0 +1,86 @@
+# Copyright 2026 Alexandre Mahdhaoui
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+name: forge-container
+
+artifactStorePath: .forge/artifact-store.yaml
+
+build:
+  - name: license-headers
+    src: .
+    engine: forge://license-header
+    spec:
+      holder: Alexandre Mahdhaoui
+      exclude: &no-license-header
+        - .gitignore
+
+  - name: gen-container-build
+    src: ./cmd/container-build
+    engine: forge://forge-dev
+  - name: gen-container-build-simple
+    src: ./cmd/container-build-simple
+    engine: forge://forge-dev
+
+  - name: format
+    src: .
+    engine: forge://go-format
+
+  - name: container-build
+    src: ./cmd/container-build
+    dest: ./build/bin
+    engine: forge://go-build
+    platforms:
+      - linux/amd64
+      - linux/arm64
+  - name: container-build-simple
+    src: ./cmd/container-build-simple
+    dest: ./build/bin
+    engine: forge://go-build
+    platforms:
+      - linux/amd64
+      - linux/arm64
+
+test:
+  - name: lint-tags
+    runner: forge://go-lint-tags
+    spec:
+      expectedTags:
+        - unit
+        - integration
+
+  - name: lint-license
+    runner: forge://license-lint
+    spec:
+      exclude: *no-license-header
+
+  - name: lint
+    runner: forge://go-lint
+
+  - name: unit
+    runner: forge://go-test
+
+  - name: integration
+    runner: forge://go-test
+
+  - name: generated
+    runner: forge://generic-test-runner
+    spec:
+      command: sh
+      args:
+        - hack/generated-check.sh
+
+factory:
+  module: github.com/alexandremahdhaoui/forge-container
+  goVersion: "1.26.5"
+  manifest: committed

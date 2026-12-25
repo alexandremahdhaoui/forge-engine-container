@@ -16,7 +16,7 @@ Add a build target to `forge.yaml`:
 build:
   - name: my-app
     src: ./Containerfile
-    engine: forge://container-build
+    engine: forge://github.com/alexandremahdhaoui/forge-container/cmd/container-build
 ```
 
 Run the build:
@@ -58,7 +58,7 @@ BUILD_ARGS="VERSION=1.0.0,COMMIT=abc123" CONTAINER_BUILD_ENGINE=docker forge bui
 build:
   - name: my-app
     src: ./Containerfile
-    engine: forge://container-build
+    engine: forge://github.com/alexandremahdhaoui/forge-container/cmd/container-build
     spec:
       dependsOn:
         - engine: forge://go-dependency-detector

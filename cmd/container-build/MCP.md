@@ -14,7 +14,7 @@ container-build --mcp
 
 Forge invokes this automatically via:
 ```yaml
-builder: forge://container-build
+engine: forge://github.com/alexandremahdhaoui/forge-container/cmd/container-build
 ```
 
 ## Available Tools
@@ -87,7 +87,7 @@ build:
   - name: my-app-image
     src: ./Containerfile
     dest: localhost:5000
-    engine: forge://container-build
+    engine: forge://github.com/alexandremahdhaoui/forge-container/cmd/container-build
 ```
 
 Run with:
@@ -132,5 +132,5 @@ Native Podman builds using `podman build`. Rootless and requires Podman.
 
 ## See Also
 
-- [go-build MCP Server](../go-build/MCP.md)
-- [Forge Build Documentation](../../docs/user/forge-cli.md#building-artifacts)
+- [go-build MCP Server](https://github.com/alexandremahdhaoui/forge/blob/main/cmd/go-build/MCP.md)
+- [Forge Build Documentation](https://github.com/alexandremahdhaoui/forge/blob/main/docs/user/forge-cli.md#building-artifacts)

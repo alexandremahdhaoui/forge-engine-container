@@ -22,9 +22,7 @@ openapi:
   specPath: ./spec.openapi.yaml
 generate:
   packageName: main
+  docsBaseURL: https://raw.githubusercontent.com/alexandremahdhaoui/forge-container/refs/heads/main
 
-# What this engine can build for. Generated into its build and
-# config-validate tools; a platform outside it is refused before the
-# engine runs.
 capabilities:
   platforms: any
