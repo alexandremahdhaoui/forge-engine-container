@@ -80,9 +80,6 @@ Define container build specifications:
 
 ```yaml
 build:
-  - name: container-build
-    src: ./containers/container-build/Containerfile
-    engine: forge://github.com/alexandremahdhaoui/forge-container/cmd/container-build
   - name: my-app
     src: ./containers/my-app/Containerfile
     engine: forge://github.com/alexandremahdhaoui/forge-container/cmd/container-build
