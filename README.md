@@ -1,6 +1,6 @@
-# forge-container
+# forge-engine-container
 
-forge-container holds the engines that build a container image. An engine is a program that forge starts.
+forge-engine-container holds the engines that build a container image. An engine is a program that forge starts.
 
 | Engine | What it does | Needs |
 |---|---|---|
@@ -15,7 +15,7 @@ Write the complete address of the engine into `forge.yaml`:
 build:
   - name: my-app
     src: ./Containerfile
-    engine: forge://github.com/alexandremahdhaoui/forge-container/cmd/container-build
+    engine: forge://github.com/alexandremahdhaoui/forge-engine-container/cmd/container-build
 ```
 
 Set the variable `CONTAINER_BUILD_ENGINE` to `docker`, `podman` or `kaniko` for container-build.

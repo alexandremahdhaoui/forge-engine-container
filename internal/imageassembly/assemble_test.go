@@ -36,7 +36,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/alexandremahdhaoui/forge-container/internal/imageassembly"
+	"github.com/alexandremahdhaoui/forge-engine-container/internal/imageassembly"
 )
 
 var (

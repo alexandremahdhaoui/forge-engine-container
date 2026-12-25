@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-name: forge-container
+name: forge-engine-container
 
 artifactStorePath: .forge/artifact-store.yaml
 
@@ -81,6 +81,6 @@ test:
         - hack/generated-check.sh
 
 factory:
-  module: github.com/alexandremahdhaoui/forge-container
+  module: github.com/alexandremahdhaoui/forge-engine-container
   goVersion: "1.26.5"
   manifest: committed

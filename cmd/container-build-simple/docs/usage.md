@@ -32,7 +32,7 @@ build:
   - name: toolchain
     src: .
     dest: ./build/images
-    engine: forge://github.com/alexandremahdhaoui/forge-container/cmd/container-build-simple
+    engine: forge://github.com/alexandremahdhaoui/forge-engine-container/cmd/container-build-simple
     platforms:
       - linux/amd64
       - linux/arm64

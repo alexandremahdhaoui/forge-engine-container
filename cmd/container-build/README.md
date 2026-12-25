@@ -16,7 +16,7 @@ and each of them fails silently rather than loudly.
 - **It needs a container engine.** `CONTAINER_BUILD_ENGINE` is required, and
   it is docker, podman or kaniko-in-docker. There is no daemonless path.
 
-The repository forge-testenv uses the engine for `for-testing-purposes`, the
+The repository forge-engine-kubernetes uses the engine for `for-testing-purposes`, the
 small image of its cluster tests. No build of forge itself uses the engine.
 
 ## Use container-build-simple instead when there are no RUN steps
@@ -82,7 +82,7 @@ Define container build specifications:
 build:
   - name: my-app
     src: ./containers/my-app/Containerfile
-    engine: forge://github.com/alexandremahdhaoui/forge-container/cmd/container-build
+    engine: forge://github.com/alexandremahdhaoui/forge-engine-container/cmd/container-build
 ```
 
 ### Environment Variables
@@ -207,8 +207,8 @@ engines:
   - alias: setup-integration
     type: testenv
     testenv:
-      - engine: forge://github.com/alexandremahdhaoui/forge-testenv/cmd/testenv-kind
-      - engine: forge://github.com/alexandremahdhaoui/forge-testenv/cmd/testenv-lcr
+      - engine: forge://github.com/alexandremahdhaoui/forge-engine-kubernetes/cmd/testenv-kind
+      - engine: forge://github.com/alexandremahdhaoui/forge-engine-kubernetes/cmd/testenv-lcr
         spec:
           enabled: true
           images:
@@ -267,5 +267,5 @@ See [DESIGN.md](https://github.com/alexandremahdhaoui/forge/blob/main/DESIGN.md)
 
 ## Related Tools
 
-- [testenv-lcr](https://github.com/alexandremahdhaoui/forge-testenv/blob/main/cmd/testenv-lcr/MCP.md) - Push built images into the registry of a test cluster
-- [testenv-kind](https://github.com/alexandremahdhaoui/forge-testenv/blob/main/cmd/testenv-kind/MCP.md) - Local Kubernetes cluster
+- [testenv-lcr](https://github.com/alexandremahdhaoui/forge-engine-kubernetes/blob/main/cmd/testenv-lcr/MCP.md) - Push built images into the registry of a test cluster
+- [testenv-kind](https://github.com/alexandremahdhaoui/forge-engine-kubernetes/blob/main/cmd/testenv-kind/MCP.md) - Local Kubernetes cluster

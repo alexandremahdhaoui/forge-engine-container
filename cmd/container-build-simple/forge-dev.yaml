@@ -22,7 +22,7 @@ openapi:
   specPath: ./spec.openapi.yaml
 generate:
   packageName: main
-  docsBaseURL: https://raw.githubusercontent.com/alexandremahdhaoui/forge-container/refs/heads/main
+  docsBaseURL: https://raw.githubusercontent.com/alexandremahdhaoui/forge-engine-container/refs/heads/main
 
 capabilities:
   platforms: any

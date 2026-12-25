@@ -14,7 +14,7 @@ container-build --mcp
 
 Forge invokes this automatically via:
 ```yaml
-engine: forge://github.com/alexandremahdhaoui/forge-container/cmd/container-build
+engine: forge://github.com/alexandremahdhaoui/forge-engine-container/cmd/container-build
 ```
 
 ## Available Tools
@@ -87,7 +87,7 @@ build:
   - name: my-app-image
     src: ./Containerfile
     dest: localhost:5000
-    engine: forge://github.com/alexandremahdhaoui/forge-container/cmd/container-build
+    engine: forge://github.com/alexandremahdhaoui/forge-engine-container/cmd/container-build
 ```
 
 Run with:
