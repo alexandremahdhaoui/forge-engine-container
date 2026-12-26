@@ -1,5 +1,5 @@
-github.com/alexandremahdhaoui/forge v0.63.1-0.20261226050308-375597339f0f h1:lJ9psyj0Rnr8ACqKK6D+GQOPvUZ1LseCkyehzqUOYBk=
-github.com/alexandremahdhaoui/forge v0.63.1-0.20261226050308-375597339f0f/go.mod h1:IXmIju/5mIKtetbGV9lEqTQZckncWgdoUF9s9sg3/Lo=
+github.com/alexandremahdhaoui/forge v0.63.1-0.20261226050412-82f5fce45dca h1:HHW973Edrzta4NsWGrVkQQ7QWSN0wUP9XnFaZXpINMU=
+github.com/alexandremahdhaoui/forge v0.63.1-0.20261226050412-82f5fce45dca/go.mod h1:IXmIju/5mIKtetbGV9lEqTQZckncWgdoUF9s9sg3/Lo=
 github.com/caarlos0/env/v11 v11.4.1 h1:fYwH0sWEsBSMPG7t4e/PEfTFzrWrpjyygXyUnWiSwEw=
 github.com/caarlos0/env/v11 v11.4.1/go.mod h1:qupehSf/Y0TUTsxKywqRt/vJjN5nz6vauiYEUUr8P4U=
 github.com/docker/cli v29.7.2+incompatible h1:dlkwallR8XqfeVnA2ELEhdwvb4lsSwuB4IgsG8Q9cLY=
