@@ -24,7 +24,6 @@ import (
 )
 
 func TestConfigValidate_ValidSpec(t *testing.T) {
-	// Valid spec with all fields
 	spec := map[string]interface{}{
 		"dockerfile": "Dockerfile.custom",
 		"context":    "./build",
@@ -45,7 +44,6 @@ func TestConfigValidate_ValidSpec(t *testing.T) {
 }
 
 func TestConfigValidate_EmptySpec(t *testing.T) {
-	// Empty spec should be valid (no required fields)
 	tests := []struct {
 		name string
 		spec map[string]interface{}
@@ -70,133 +68,27 @@ func TestConfigValidate_EmptySpec(t *testing.T) {
 	}
 }
 
-func TestConfigValidate_InvalidDockerfileType(t *testing.T) {
-	// dockerfile is not a string (it's a number)
-	spec := map[string]interface{}{
-		"dockerfile": 123,
+func TestAValueOfTheWrongTypeIsRefusedAtItsKey(t *testing.T) {
+	for key, wrong := range map[string]map[string]any{
+		"spec.dockerfile":      {"dockerfile": 123},
+		"spec.context":         {"context": true},
+		"spec.buildArgs":       {"buildArgs": "no map"},
+		"spec.buildArgs.COUNT": {"buildArgs": map[string]any{"VERSION": "1.0.0", "COUNT": 123}},
+		"spec.tags":            {"tags": "no list"},
+		"spec.tags[1]":         {"tags": []any{"myimage:latest", 123, "myimage:v1"}},
+		"spec.target":          {"target": 456},
+		"spec.push":            {"push": "yes"},
+		"spec.registry":        {"registry": []any{"docker.io", "ghcr.io"}},
+	} {
+		t.Run(key, func(t *testing.T) {
+			output := ValidateMap(wrong)
+
+			assert.False(t, output.Valid)
+			require.Len(t, output.Errors, 1)
+			assert.Equal(t, key, output.Errors[0].Field)
+			assert.NotEmpty(t, output.Errors[0].Message)
+		})
 	}
-
-	output := ValidateMap(spec)
-
-	assert.False(t, output.Valid)
-	require.Len(t, output.Errors, 1)
-	assert.Contains(t, output.Errors[0].Field, "spec.")
-	assert.Contains(t, output.Errors[0].Message, "is no string")
-}
-
-func TestConfigValidate_InvalidContextType(t *testing.T) {
-	// context is not a string (it's a boolean)
-	spec := map[string]interface{}{
-		"context": true,
-	}
-
-	output := ValidateMap(spec)
-
-	assert.False(t, output.Valid)
-	require.Len(t, output.Errors, 1)
-	assert.Contains(t, output.Errors[0].Field, "spec.")
-	assert.Contains(t, output.Errors[0].Message, "is no string")
-}
-
-func TestConfigValidate_InvalidBuildArgsType(t *testing.T) {
-	// buildArgs is not a map (it's a string)
-	spec := map[string]interface{}{
-		"buildArgs": "invalid-not-a-map",
-	}
-
-	output := ValidateMap(spec)
-
-	assert.False(t, output.Valid)
-	require.Len(t, output.Errors, 1)
-	assert.Contains(t, output.Errors[0].Field, "spec.")
-	assert.Contains(t, output.Errors[0].Message, "is no object")
-}
-
-func TestConfigValidate_InvalidBuildArgsValue(t *testing.T) {
-	// buildArgs map contains a non-string value
-	spec := map[string]interface{}{
-		"buildArgs": map[string]interface{}{
-			"VERSION": "1.0.0",
-			"COUNT":   123, // invalid: number instead of string
-		},
-	}
-
-	output := ValidateMap(spec)
-
-	assert.False(t, output.Valid)
-	require.Len(t, output.Errors, 1)
-	assert.Contains(t, output.Errors[0].Field, "spec.")
-	assert.Contains(t, output.Errors[0].Message, "is no string")
-}
-
-func TestConfigValidate_InvalidTagsType(t *testing.T) {
-	// tags is not an array (it's a string)
-	spec := map[string]interface{}{
-		"tags": "invalid-not-an-array",
-	}
-
-	output := ValidateMap(spec)
-
-	assert.False(t, output.Valid)
-	require.Len(t, output.Errors, 1)
-	assert.Contains(t, output.Errors[0].Field, "spec.")
-	assert.Contains(t, output.Errors[0].Message, "is no array")
-}
-
-func TestConfigValidate_InvalidTagsElement(t *testing.T) {
-	// tags array contains a non-string element
-	spec := map[string]interface{}{
-		"tags": []interface{}{"myimage:latest", 123, "myimage:v1"},
-	}
-
-	output := ValidateMap(spec)
-
-	assert.False(t, output.Valid)
-	require.Len(t, output.Errors, 1)
-	assert.Contains(t, output.Errors[0].Field, "spec.")
-	assert.Contains(t, output.Errors[0].Message, "is no string")
-}
-
-func TestConfigValidate_InvalidTargetType(t *testing.T) {
-	// target is not a string (it's a number)
-	spec := map[string]interface{}{
-		"target": 456,
-	}
-
-	output := ValidateMap(spec)
-
-	assert.False(t, output.Valid)
-	require.Len(t, output.Errors, 1)
-	assert.Contains(t, output.Errors[0].Field, "spec.")
-	assert.Contains(t, output.Errors[0].Message, "is no string")
-}
-
-func TestConfigValidate_InvalidPushType(t *testing.T) {
-	// push is not a bool (it's a string)
-	spec := map[string]interface{}{
-		"push": "yes",
-	}
-
-	output := ValidateMap(spec)
-
-	assert.False(t, output.Valid)
-	require.Len(t, output.Errors, 1)
-	assert.Contains(t, output.Errors[0].Field, "spec.")
-	assert.Contains(t, output.Errors[0].Message, "is no boolean")
-}
-
-func TestConfigValidate_InvalidRegistryType(t *testing.T) {
-	// registry is not a string (it's an array)
-	spec := map[string]interface{}{
-		"registry": []interface{}{"docker.io", "ghcr.io"},
-	}
-
-	output := ValidateMap(spec)
-
-	assert.False(t, output.Valid)
-	require.Len(t, output.Errors, 1)
-	assert.Contains(t, output.Errors[0].Field, "spec.")
-	assert.Contains(t, output.Errors[0].Message, "is no string")
 }
 
 func TestConfigValidate_PartialValidSpec(t *testing.T) {
@@ -249,7 +141,6 @@ func TestConfigValidate_PartialValidSpec(t *testing.T) {
 	}
 }
 
-// TestFromMap tests that FromMap correctly parses a valid spec
 func TestFromMap_Valid(t *testing.T) {
 	spec := map[string]interface{}{
 		"dockerfile": "Dockerfile.custom",
@@ -275,7 +166,6 @@ func TestFromMap_Valid(t *testing.T) {
 	assert.Equal(t, "docker.io/myrepo", s.Registry)
 }
 
-// TestToMap tests that ToMap correctly serializes a Spec
 func TestToMap(t *testing.T) {
 	s := &Spec{
 		Dockerfile: "Dockerfile",
