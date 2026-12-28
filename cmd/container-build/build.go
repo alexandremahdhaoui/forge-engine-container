@@ -36,6 +36,7 @@ import (
 	"github.com/alexandremahdhaoui/forge/pkg/flaterrors"
 	"github.com/alexandremahdhaoui/forge/pkg/forge"
 	"github.com/alexandremahdhaoui/forge/pkg/mcptypes"
+	"github.com/alexandremahdhaoui/forge/pkg/mcputil"
 	"github.com/alexandremahdhaoui/forge/pkg/process"
 	"github.com/caarlos0/env/v11"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
@@ -553,14 +554,8 @@ func callDependencyDetectorForContainer(cmdName string, cmdArgs []string, spec f
 		Version: "v1.0.0",
 	}, nil)
 
-	// Create command transport
-	transport := &mcp.CommandTransport{
-		Command: execCmd,
-	}
-
-	// Connect to the MCP server
 	ctx := context.Background()
-	session, err := client.Connect(ctx, transport, nil)
+	session, err := client.Connect(ctx, mcputil.EngineCommand(execCmd), nil)
 	if err != nil {
 		return nil, fmt.Errorf("failed to connect to dependency detector: %w", err)
 	}
