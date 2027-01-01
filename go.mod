@@ -17,7 +17,7 @@ module github.com/alexandremahdhaoui/forge-engine-container
 go 1.27.5
 
 require (
-	github.com/alexandremahdhaoui/forge v0.66.1-0.20261228234511-625af8696916
+	github.com/alexandremahdhaoui/forge v0.76.1-0.20261231153942-618182405f63
 	github.com/caarlos0/env/v11 v11.4.2
 	github.com/google/go-containerregistry v0.22.1
 	github.com/modelcontextprotocol/go-sdk v1.9.1
